@@ -134,6 +134,7 @@ def main():
     ]
     winner = max(trials, key=lambda trial: trial.scores["f1_macro"])
     publish(winner, len(valid_y))
+    print(f"Winner: {winner.label} | F1-macro: {winner.scores['f1_macro']:.3f}")
 
 
 if __name__ == "__main__":
