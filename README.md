@@ -1,6 +1,5 @@
 # SUML Iris classifier
 
-[![Iris CI](https://github.com/MKonrad-afk/SUML-iris-data-project/actions/workflows/ci.yml/badge.svg)](https://github.com/MKonrad-afk/SUML-iris-data-project/actions/workflows/ci.yml)
 
 Enter four flower measurements in Streamlit to predict the Iris species. The app includes a trained support vector machine (SVM) that classified **29 of 30 validation samples** correctly. You can start making predictions without running a training server.
 
