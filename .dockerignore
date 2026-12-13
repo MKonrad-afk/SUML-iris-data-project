@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!app/
+!app/*.py
+!app/model.joblib
+!app/model_meta.json
+!app/requirements.txt
+app/__pycache__/
+app/*.pyc
