@@ -89,7 +89,16 @@ def fit_trial(label, pipeline, train_x, train_y, valid_x, valid_y):
             artifact = Path(folder) / "model.joblib"
             joblib.dump(pipeline, artifact, compress=3)
             mlflow.log_artifact(str(artifact))
-        logged = mlflow.sklearn.log_model(pipeline, name="model", input_example=train_x[:3])
+        logged = mlflow.sklearn.log_model(
+            pipeline,
+            name="model",
+            input_example=train_x[:3],
+            skops_trusted_types=[
+                "sklearn.tree._tree.Tree",
+                "sklearn.metrics._dist_metrics.EuclideanDistance64",
+                "sklearn.neighbors._kd_tree.KDTree",
+            ],
+        )
         print(f"{label:<20}  F1 {scores['f1_macro']:.3f}  Accuracy {scores['accuracy']:.3f}")
         return Trial(label, pipeline, scores, run.info.run_id, logged.model_uri)
 

@@ -2,7 +2,7 @@
   "best_model": "SVM",
   "version": "v1.0.0",
   "registry_version": 1,
-  "mlflow_run_id": "44808640d29e4e2eb69499515b75e741",
+  "mlflow_run_id": "abf5fed4f66b4061bdc9482e95b10460",
   "metrics": {
     "accuracy": 0.967,
     "precision_macro": 0.97,

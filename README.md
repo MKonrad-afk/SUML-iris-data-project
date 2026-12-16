@@ -54,13 +54,31 @@ mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.
 Run the comparison in the second terminal.
 
 ```bash
-python train_model.py
+python3 train_model.py
 ```
 
 Open [MLflow](http://localhost:5000) and select `iris-model-zoo`. Each of the four runs includes parameters, five metrics, a confusion matrix, a classification report and a model artifact. The script registers the winner as a new version of `IrisModel` and updates `app/model.joblib` and `app/model_meta.json`. Refresh the app to see the new results.
 
 Your MLflow database is local. It lists runs created on your machine, so the bundled run ID will only appear in the app until you retrain.
+## Run the app
 
+```bash
+streamlit run app/app.py
+```
+
+Open http://localhost:8501, enter 4 measurements in cm and click *Predict*.
+
+Examples:
+
+| Sepal length | Sepal width | Petal length | Petal width | Expected |
+|---|---|---|---|---|
+| 5.1 | 3.5 | 1.4 | 0.2 | Setosa |
+| 7.0 | 3.2 | 4.7 | 1.4 | Versicolor |
+| 6.3 | 3.3 | 6.0 | 2.5 | Virginica |
+
+The bottom of the page shows which model is in use (version, model name, MLflow run ID, accuracy).
+
+After training again, restart Streamlit (Ctrl + C, then run it again) so it loads the new model.
 ## Run with Docker
 
 Build and start the app from the repository root.

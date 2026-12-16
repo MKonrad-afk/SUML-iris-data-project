@@ -3,3 +3,4 @@ numpy==2.2.6
 scikit-learn==1.6.1
 scipy==1.15.3
 streamlit==1.50.0
+mflow==3.18.1
