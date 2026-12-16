@@ -10,14 +10,16 @@ Use Python 3.11 or 3.12. Clone the project and create a virtual environment.
 ```bash
 git clone https://github.com/MKonrad-afk/SUML-iris-data-project.git
 cd SUML-iris-data-project
-python -m venv .venv
+python3.13 -m venv .venv
+
 ```
 
 Activate it with `.\.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` in macOS or Linux. Use `python3` to create the environment if your system requires it.
 
 ```bash
-python -m pip install -r requirements.txt
-python -m streamlit run app/app.py
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
 Open [the app](http://localhost:8501), enter the measurements in centimeters and click **Predict**.
